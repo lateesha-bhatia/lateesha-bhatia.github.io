@@ -1,0 +1,8 @@
+institution: "Manipal Institute of Technology, Bengaluru" #[cite: 1]
+degree: "B.Tech Computer Science and Engineering (AI)" #[cite: 1]
+expected_graduation: "June 2027" #[cite: 1]
+cgpa: 9.20 #[cite: 1]
+core_coursework: 
+  - Data Structures and Algorithms #[cite: 1]
+  - Neural Networks and Deep Learning #[cite: 1]
+  - Vision Sensors & Pattern Recognition #[cite: 1]

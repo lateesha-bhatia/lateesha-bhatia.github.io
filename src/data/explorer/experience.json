@@ -1,0 +1,22 @@
+[
+  {
+    "company": "Appstrail Technologies Private Limited",
+    "role": "AI Intern",
+    "duration": "May 2026 - July 2026",
+    "highlights": [
+      "Accelerated OCR extraction accuracy from 90% to 94% by engineering custom image preprocessing pipelines.[cite: 1]",
+      "Automated enterprise document classification via progressive NLP (BERT to DeBERTa to GLiNER) and QLoRA fine-tuning of LLAMA 3.2 3B.[cite: 1]",
+      "Enhanced temporal data forecasting by integrating Google's TimesFM foundation model.[cite: 1]"
+    ]
+  },
+  {
+    "company": "Gurupada Digital Technologies",
+    "role": "App Developer Intern",
+    "duration": "May 2025 - July 2025",
+    "highlights": [
+      "Built a cross-platform Flutter/Firebase app automating HR resume filtering workflows.[cite: 1]",
+      "Integrated Google Sign-In, improving authentication success by 100%.[cite: 1]",
+      "Designed real-time queries for job-specific filtering and optimized Admin/Employee user flows.[cite: 1]"
+    ]
+  }
+]
