@@ -1,91 +1,101 @@
 import { useState } from 'react';
-import { FileJson, FileCode, FileText } from 'lucide-react';
 import LeetCodeChart from './components/LeetCodeChart';
-import experienceData from './data/experience.json'; // Ensure this exists
+import experienceData from './data/experience.json';
+import './index.css';
 
 function App() {
-  const [activeFile, setActiveFile] = useState('experience.json');
-
-  const files = [
-    { name: 'experience.json', icon: <FileJson size={16} color="#cbcb41" /> },
-    { name: 'research.md', icon: <FileText size={16} color="#69b4e7" /> },
-    { name: 'leetcode_stats.js', icon: <FileCode size={16} color="#e37933" /> }
-  ];
+  const [activeTab, setActiveTab] = useState('Experience');
+  const tabs = ['Experience', 'Research', 'LeetCode'];
 
   return (
-    <div style={{ display: 'flex', height: '100vh' }}>
+    <div className="portfolio-container">
       
-      {/* Sidebar */}
-      <div style={{ width: '250px', backgroundColor: 'var(--vscode-sidebar)', borderRight: '1px solid #333' }}>
-        <div style={{ padding: '10px 15px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>
-          Explorer
-        </div>
-        {files.map(file => (
-          <div 
-            key={file.name}
-            onClick={() => setActiveFile(file.name)}
-            style={{ 
-              display: 'flex', alignItems: 'center', gap: '8px', padding: '5px 15px', cursor: 'pointer',
-              backgroundColor: activeFile === file.name ? 'var(--vscode-active)' : 'transparent'
-            }}
+      {/* Header Area */}
+      <header className="header">
+        <h1 className="name">Lateesha Bhatia</h1> {/*[cite: 1]*/}
+        <a 
+          href="https://github.com/lateesha-bhatia" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="github-link"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3-.3 6-1.5 6-6.5a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 5 3 6.2 6 6.5a4.8 4.8 0 0 0-1 3.2v4"></path>
+          </svg>
+        </a>
+      </header>
+      {/* Navigation Tabs */}
+      <nav className="tabs">
+        {tabs.map(tab => (
+          <button
+            key={tab}
+            className={`tab-button ${activeTab === tab ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab)}
           >
-            {file.icon} {file.name}
-          </div>
+            {tab}
+          </button>
         ))}
-      </div>
+      </nav>
 
-      {/* Editor Main Pane */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        {/* Tabs */}
-        <div style={{ display: 'flex', backgroundColor: 'var(--vscode-sidebar)' }}>
-          <div style={{ padding: '10px 20px', backgroundColor: 'var(--vscode-bg)', borderTop: '2px solid var(--vscode-blue)' }}>
-            {activeFile}
-          </div>
-        </div>
+      {/* Main Content Area */}
+      <main className="content">
         
-        {/* Content Area */}
-        <div style={{ padding: '20px', overflowY: 'auto' }}>
-          {activeFile === 'experience.json' && (
-            <pre style={{ color: '#ce9178' }}>
-              {JSON.stringify(experienceData, null, 2)}
-            </pre>
-          )}
-          {activeFile === 'research.md' && (
-            <div style={{ lineHeight: '1.6', color: '#d4d4d4', padding: '10px' }}>
-              <h1 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', color: '#569cd6' }}>Publications & Core Projects</h1>
+        {activeTab === 'Experience' && (
+          <div className="experience-section">
+            {experienceData.map((job, idx) => (
+              <div key={idx} className="job-card">
+                <h2 className="job-role">{job.role} @ {job.company}</h2>
+                <div className="job-duration">{job.duration}</div>
+                <ul>
+                  {job.highlights.map((highlight, i) => (
+                    <li key={i}>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
 
-              <h2 style={{ color: '#4ec9b0', marginTop: '25px', fontSize: '1.2em' }}>Bridging Annotation Gaps in Satellite Cloud Detection</h2>
-              <p style={{ fontStyle: 'italic', color: '#6a9955', margin: '5px 0' }}>First Author | Under Review, Scientific Reports</p>
-              <ul style={{ paddingLeft: '20px', marginBottom: '20px' }}>
-                <li>Engineered a physics-based 5-level Attention U-Net for resource-efficient satellite cloud detection, achieving a 0.81 physics-gated Dice Score.[cite: 1]</li>
-                <li>Mitigated severe class imbalance on the 38-Cloud Landsat 8 benchmark by developing a custom hybrid BCE and Dice Loss function.[cite: 1]</li>
-              </ul>
+        {activeTab === 'Research' && (
+          <div className="research-section">
+            <h2>Publications & Core Projects</h2>
+            
+            <h3 className="research-title">Bridging Annotation Gaps in Satellite Cloud Detection</h3>
+            <div className="research-meta">First Author | Under Review, Scientific Reports[cite: 1]</div>
+            <ul>
+              <li>Engineered a physics-based 5-level Attention U-Net for resource-efficient satellite cloud detection.[cite: 1]</li>
+              <li>Mitigated severe class imbalance on the 38-Cloud Landsat 8 benchmark by developing a custom hybrid BCE and Dice Loss function.[cite: 1]</li>
+            </ul>
 
-              <h2 style={{ color: '#4ec9b0', marginTop: '25px', fontSize: '1.2em' }}>Automated Nucleus Segmentation in Histology Images</h2>
-              <p style={{ fontStyle: 'italic', color: '#6a9955', margin: '5px 0' }}>Co-Author | Under Review, Digital Health Journal</p>
-              <ul style={{ paddingLeft: '20px', marginBottom: '20px' }}>
-                <li>Developed and validated model performance for healthcare diagnostics using optimized ML pipelines.[cite: 1]</li>
-              </ul>
+            <h3 className="research-title">Automated Nucleus Segmentation in Histology Images</h3>
+            <div className="research-meta">Co-Author | Under Review, Digital Health Journal[cite: 1]</div>
+            <ul>
+              <li>Developed and validated model performance for healthcare diagnostics using optimized ML pipelines.[cite: 1]</li>
+            </ul>
 
-              <h2 style={{ color: '#4ec9b0', marginTop: '25px', fontSize: '1.2em' }}>Heart Stroke Risk Prediction</h2>
-              <p style={{ fontStyle: 'italic', color: '#6a9955', margin: '5px 0' }}>First Author | ICAIIHI 2025</p>
-              <ul style={{ paddingLeft: '20px', marginBottom: '20px' }}>
-                <li>Implemented an XGBoost framework for 5,110 patient records with a 1:19 class imbalance.[cite: 1]</li>
-                <li>Optimized predictive pipelines using SMOTE, achieving 97.90% accuracy and 99.79% AUC.[cite: 1]</li>
-              </ul>
+            <h3 className="research-title">Heart Stroke Risk Prediction</h3>
+            <div className="research-meta">First Author | ICAIIHI 2025[cite: 1]</div>
+            <ul>
+              <li>Implemented an XGBoost framework for 5,110 patient records with a 1:19 class imbalance.[cite: 1]</li>
+              <li>Optimized predictive pipelines using SMOTE, achieving 97.90% accuracy and 99.79% AUC.[cite: 1]</li>
+            </ul>
 
-              <h2 style={{ color: '#4ec9b0', marginTop: '25px', fontSize: '1.2em' }}>Real-Time Disfluency Correction (NLP)</h2>
-              <p style={{ fontStyle: 'italic', color: '#6a9955', margin: '5px 0' }}>Chrome Extension</p>
-              <ul style={{ paddingLeft: '20px', marginBottom: '20px' }}>
-                <li>Engineered a three-stage pipeline (Whisper ASR + spaCy) to remove stutters and filler words.[cite: 1]</li>
-                <li>Achieved a 10% improvement in BLEU/ROUGE scores for downstream summarization models.[cite: 1]</li>
-              </ul>
-            </div>
-          )}
-          {activeFile === 'leetcode_stats.js' && <LeetCodeChart />}
-        </div>
-      </div>
+            <h3 className="research-title">Real-Time Disfluency Correction (NLP)</h3>
+            <div className="research-meta">Chrome Extension[cite: 1]</div>
+            <ul>
+              <li>Engineered a three-stage pipeline (Whisper ASR + spaCy) to remove stutters and filler words.[cite: 1]</li>
+              <li>Achieved a 10% improvement in BLEU/ROUGE scores for downstream summarization models.[cite: 1]</li>
+            </ul>
+          </div>
+        )}
 
+        {activeTab === 'LeetCode' && (
+          <div className="leetcode-section">
+            <LeetCodeChart />
+          </div>
+        )}
+
+      </main>
     </div>
   );
 }
